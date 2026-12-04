@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /inc/
+Disallow: /uploads/leads/
+Disallow: /enviar.php
+Disallow: /install.php
+
+Sitemap: https://www.fernandofernandesinvestimob.com/sitemap.xml
