@@ -96,8 +96,8 @@
   }
 
   /* ---------- Formulários de lead ----------
-     Nesta prévia, validam e simulam o envio. Na versão PHP (Etapa 4),
-     os dados vão para enviar.php (lead no banco + e-mail via SMTP). */
+     Os dados vão para enviar.php, que manda o contato para
+     fernandoconsultoriaimoveis@gmail.com e guarda uma cópia em leads/leads.csv. */
   var inicioPagina = Date.now();
   function ativarForm(form) {
     form.addEventListener('submit', function (ev) {
