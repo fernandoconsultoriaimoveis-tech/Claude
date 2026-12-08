@@ -725,6 +725,7 @@
       preco: 0, condominio: 0, iptu: 0,
       quartos: 3, suites: 3, banheiros: 3, vagas: 2, area: 77, areaMax: 193,
       fotos: [FOTO_LANC],
+      hotsite: "https://main.draodhn69q581.amplifyapp.com/hotsite/9761847",
       descricao: "Liwo é um empreendimento em obras da Maxi Construtora no bairro Jardim Karaíba, Rua João Severiano Rodrigues da Cunha, em Uberlândia. Apartamentos com plantas de 77 a 102 m², 2 e 3 quartos.\n\nPrevisão de entrega: 05/2029.\n\nOpções disponíveis: 77 m² · 2 quartos (2 suítes) · 2 vagas; 91 m² · 3 quartos (1 suíte) · 2 vagas; 102 m² · 3 quartos (3 suítes) · 2 vagas.\n\nFale comigo para receber a tabela de preços atualizada, as plantas, a disponibilidade de unidades e as condições de pagamento direto com a construtora.",
       caracteristicas: ["Torre única", "Ampla área de lazer", "Coworking", "Bicicletário", "Condomínio fechado", "Varanda gourmet com churrasqueira"],
       lazer: ["Salão de eventos", "Academia", "Sauna com deck e piscina", "Espaço gourmet", "Playground", "Brinquedoteca", "Bicicletário", "Lounge de jogos", "Coworking", "Quadra de pickleball"],
