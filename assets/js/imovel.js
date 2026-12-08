@@ -81,7 +81,8 @@
         '<img src="' + esc(f) + '" alt="' + esc(im.titulo) + ' – foto ' + (k + 1) + '"' + (k ? ' loading="lazy"' : ' fetchpriority="high"') + '></button>';
     }).join('') + '</div>' +
     '<span class="galeria__contador" id="galeria-contador">1 / ' + fotos.length + '</span>' +
-    (fotos.length > 1 ? '<button type="button" class="btn btn--contorno galeria__todas" data-foto="0">' + SVG.fotos + 'Ver as ' + fotos.length + ' fotos</button>' : '') +
+    (fotos.length > 1 ? '<button type="button" class="btn btn--contorno galeria__todas" data-foto="0">' + SVG.fotos + 'Ver as ' + fotos.length + ' fotos</button>'
+      : im.hotsite ? '<a class="btn btn--ouro galeria__todas" href="' + esc(im.hotsite) + '" target="_blank" rel="noopener">' + SVG.fotos + 'Ver fotos e plantas</a>' : '') +
     '</div>';
 
   var blocoLanc = '';
@@ -98,6 +99,7 @@
       (L.plantas && L.plantas.length ? '<h3 style="font-size:1.1rem;margin-top:24px">Plantas</h3><div class="plantas">' + L.plantas.map(function (p, k) {
         return '<figure><button type="button" data-planta="' + k + '" aria-label="Ampliar planta ' + esc(p.nome) + '"><img loading="lazy" src="' + esc(p.img) + '" alt="Planta ' + esc(p.nome) + '"></button><figcaption>' + esc(p.nome) + '</figcaption></figure>';
       }).join('') + '</div>' : '') +
+      (im.hotsite ? '<div style="margin-top:22px"><a href="' + esc(im.hotsite) + '" class="btn btn--ouro" target="_blank" rel="noopener">Ver fotos, plantas e ficha técnica</a></div>' : '') +
       '<div style="margin-top:22px"><a href="#" class="btn btn--contorno js-wpp" data-msg="Olá, Fernando! Quero a tabela de preços e o book do empreendimento ' + esc(im.titulo) + ' (Ref. ' + esc(im.ref) + ').">Receber tabela e book completo</a></div>' +
       '</div>';
   }

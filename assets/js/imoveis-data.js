@@ -17,6 +17,8 @@
    tipo ......... 'apartamento' | 'casa' | 'casa-condominio' | 'cobertura' | 'lote' | 'sala'
    status ....... 'lancamento' | 'em-obras' | 'pronto'
    situacao ..... '' | 'reservado' | 'vendido'
+   hotsite ...... link da página do empreendimento gerada na Blow com o
+                  contato do Fernando (fotos, plantas e ficha técnica)
    ========================================================= */
 (function () {
   var FOTO_LANC = 'assets/img/lancamento.svg';
@@ -961,6 +963,7 @@
       preco: 0, condominio: 0, iptu: 0,
       quartos: 3, suites: 3, banheiros: 3, vagas: 2, area: 164, areaMax: 252,
       fotos: [FOTO_LANC],
+      hotsite: "https://main.draodhn69q581.amplifyapp.com/hotsite/9956001",
       descricao: "Tramonto é um empreendimento em obras da Maxi Construtora no bairro Gávea, Rua Marlene Colesanti, em Uberlândia. Apartamentos com plantas de 164 m², 3 quartos.\n\nPrevisão de entrega: 08/2028.\n\nOpções disponíveis: 164 m² · 3 quartos (3 suítes) · 2 vagas.\n\nFale comigo para receber a tabela de preços atualizada, as plantas, a disponibilidade de unidades e as condições de pagamento direto com a construtora.",
       caracteristicas: ["Ampla área de lazer", "Coworking", "Pet place", "Condomínio fechado", "Alto padrão de acabamento"],
       lazer: ["Academia", "Brinquedoteca", "Coworking", "Espaço gourmet", "Sala de jogos", "Pet place", "Piscina adulto", "Piscina infanil"],

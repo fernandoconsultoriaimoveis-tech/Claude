@@ -57,6 +57,7 @@
         '<span class="imovel__local">' + ICON.pin + esc(i.bairro) + ' · ' + esc(i.cidade) + '</span>' +
         '<h3><a href="' + url + '">' + esc(i.titulo) + '</a></h3>' +
         '<div class="imovel__specs">' + specs + (i.area ? '<span>' + ICON.area + area + ' m²</span>' : '') + '</div>' +
+        (i.hotsite ? '<a class="imovel__hotsite" href="' + esc(i.hotsite) + '" target="_blank" rel="noopener">' + '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>' + 'Ver fotos, plantas e ficha técnica</a>' : '') +
         '<div class="imovel__rodape">' +
           '<div class="imovel__preco"><small>' + rotuloPreco(i) + '</small>' + precoTxt(i) + '</div>' +
           '<a href="' + url + '" class="link-seta">Detalhes →</a>' +
