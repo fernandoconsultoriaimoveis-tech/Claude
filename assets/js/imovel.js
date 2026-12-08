@@ -40,7 +40,7 @@
 
   /* ---------- SEO: título, descrição e dados estruturados ---------- */
   document.title = im.titulo + ' – ' + im.bairro + ', ' + im.cidade + ' | Ref. ' + im.ref;
-  var resumo = (R.tipos[im.tipo] + ' à venda no ' + im.bairro + ', ' + im.cidade + '. ' + (im.quartos ? im.quartos + ' quartos, ' : '') + (im.area ? im.area + ' m². ' : '') + FF.precoTxt(im) + '. Ref. ' + im.ref + '.');
+  var resumo = (R.tipos[im.tipo] + ' à venda no ' + im.bairro + ', ' + im.cidade + '. ' + (im.quartos ? (im.quartosMax > im.quartos ? im.quartos + ' a ' + im.quartosMax : im.quartos) + ' quartos, ' : '') + (im.area ? (im.areaMax > im.area ? im.area + ' a ' + im.areaMax : im.area) + ' m². ' : '') + FF.precoTxt(im) + '. Ref. ' + im.ref + '.');
   var md = document.querySelector('meta[name="description"]');
   if (md) md.setAttribute('content', resumo);
   var ld = document.createElement('script');
@@ -66,11 +66,11 @@
   function valor(v) { return v ? FF.brl.format(v) : '—'; }
 
   var specs = [];
-  if (im.quartos) specs.push([I.cama, im.quartos, im.quartos > 1 ? 'Quartos' : 'Quarto']);
+  if (im.quartos) specs.push([I.cama, im.quartosMax > im.quartos ? im.quartos + ' a ' + im.quartosMax : im.quartos, (im.quartosMax || im.quartos) > 1 ? 'Quartos' : 'Quarto']);
   if (im.suites) specs.push([I.cama, im.suites, im.suites > 1 ? 'Suítes' : 'Suíte']);
   if (im.banheiros) specs.push([I.banho, im.banheiros, 'Banheiros']);
   if (im.vagas) specs.push([I.carro, im.vagas, im.vagas > 1 ? 'Vagas' : 'Vaga']);
-  if (im.area) specs.push([I.area, im.area + ' m²', (lanc ? 'A partir de · ' : '') + (im.tipo === 'lote' ? 'Área do lote' : 'Área privativa')]);
+  if (im.area) specs.push([I.area, (im.areaMax > im.area ? im.area + ' a ' + im.areaMax : im.area) + ' m²', (lanc && !(im.areaMax > im.area) ? 'A partir de · ' : '') + (im.tipo === 'lote' ? 'Área do lote' : 'Área privativa')]);
   if (im.areaTerreno) specs.push([I.area, im.areaTerreno + ' m²', 'Terreno']);
 
   var fotos = im.fotos;

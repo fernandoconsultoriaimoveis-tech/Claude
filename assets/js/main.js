@@ -40,8 +40,10 @@
   /* ---------- Card de imóvel (usado na Home, listagem e semelhantes) ---------- */
   function cardImovel(i) {
     var url = urlImovel(i);
+    var qts = i.quartosMax > i.quartos ? i.quartos + ' a ' + i.quartosMax : i.quartos;
+    var area = i.areaMax > i.area ? i.area + '–' + i.areaMax : i.area;
     var specs = i.quartos
-      ? '<span>' + ICON.cama + i.quartos + ' qts' + (i.suites ? ' · ' + i.suites + ' st' : '') + '</span>' +
+      ? '<span>' + ICON.cama + qts + ((i.quartosMax || i.quartos) > 1 ? ' qts' : ' qto') + (i.suites ? ' · ' + i.suites + ' st' : '') + '</span>' +
         (i.vagas ? '<span>' + ICON.carro + i.vagas + (i.vagas > 1 ? ' vagas' : ' vaga') + '</span>' : '')
       : '<span>' + ICON.pin + (i.tipo === 'lote' ? (i.condominioNome ? 'Lotes em condomínio' : 'Terreno') : 'Plantas variadas') + '</span>';
     var situacao = i.situacao ? '<span class="selo selo--situacao">' + (i.situacao === 'vendido' ? 'Vendido' : 'Reservado') + '</span>' : '';
@@ -54,12 +56,12 @@
       '<div class="imovel__corpo">' +
         '<span class="imovel__local">' + ICON.pin + esc(i.bairro) + ' · ' + esc(i.cidade) + '</span>' +
         '<h3><a href="' + url + '">' + esc(i.titulo) + '</a></h3>' +
-        '<div class="imovel__specs">' + specs + (i.area ? '<span>' + ICON.area + i.area + ' m²</span>' : '') + '</div>' +
+        '<div class="imovel__specs">' + specs + (i.area ? '<span>' + ICON.area + area + ' m²</span>' : '') + '</div>' +
         '<div class="imovel__rodape">' +
           '<div class="imovel__preco"><small>' + rotuloPreco(i) + '</small>' + precoTxt(i) + '</div>' +
           '<a href="' + url + '" class="link-seta">Detalhes →</a>' +
         '</div>' +
-        '<span class="imovel__ref">Ref. ' + esc(i.ref) + '</span>' +
+        '<span class="imovel__ref">Ref. ' + esc(i.ref) + (i.lancamento && i.lancamento.construtora ? ' · ' + esc(i.lancamento.construtora) : '') + '</span>' +
       '</div>' +
     '</article>';
   }
@@ -166,13 +168,68 @@
   }
 
   /* ---------- Lista de lançamentos (página Lançamentos) ---------- */
+  /* Mostra todos os empreendimentos que vêm direto da construtora (campo "lancamento"):
+     pré-lançamentos, em obras e prontos com unidades em estoque. Filtros na própria página. */
   var gridLanc = document.getElementById('grid-lancamentos');
   if (gridLanc) {
+    var POR_VEZ = 12, mostrando = POR_VEZ;
+    var ORDEM_FASE = { 'lancamento': 0, 'em-obras': 1, 'pronto': 2 };
     var lancs = IMOVEIS.filter(function (i) {
-      return i.situacao !== 'vendido' && (i.categorias.indexOf('lancamento') > -1 || i.status === 'em-obras' || i.status === 'lancamento');
+      return i.situacao !== 'vendido' && (i.lancamento || i.categorias.indexOf('lancamento') > -1 || i.status === 'em-obras' || i.status === 'lancamento');
+    }).sort(function (a, b) {
+      return (b.destaque - a.destaque) || (ORDEM_FASE[a.status] - ORDEM_FASE[b.status]) || a.titulo.localeCompare(b.titulo, 'pt-BR');
     });
-    gridLanc.innerHTML = lancs.length ? lancs.map(cardImovel).join('')
-      : '<div class="vazio" style="grid-column:1/-1"><h3>Novos lançamentos em breve</h3><p>Cadastre-se abaixo para receber os próximos lançamentos em primeira mão.</p></div>';
+    var fLanc = document.getElementById('lanc-filtros');
+    var totalLanc = document.getElementById('lanc-total');
+    var maisLanc = document.getElementById('lanc-mais');
+    var norm = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+    var unicos = function (fn) {
+      return Array.from(new Set(lancs.map(fn).filter(Boolean))).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
+    };
+    if (fLanc) {
+      [['bairro', unicos(function (i) { return i.bairro; })],
+       ['construtora', unicos(function (i) { return i.lancamento && i.lancamento.construtora; })]].forEach(function (par) {
+        par[1].forEach(function (v) {
+          var o = document.createElement('option'); o.value = v; o.textContent = v; fLanc[par[0]].appendChild(o);
+        });
+      });
+      var p = new URLSearchParams(location.search);
+      ['q', 'bairro', 'construtora', 'fase', 'tipo', 'quartos'].forEach(function (c) { if (p.get(c)) fLanc[c].value = p.get(c); });
+    }
+    var desenharLanc = function () {
+      var e = {};
+      if (fLanc) ['q', 'bairro', 'construtora', 'fase', 'tipo', 'quartos'].forEach(function (c) { e[c] = fLanc[c].value.trim(); });
+      var q = norm(e.q);
+      var lista = lancs.filter(function (i) {
+        if (q && norm([i.ref, i.titulo, i.bairro, i.condominioNome, i.lancamento && i.lancamento.construtora].join(' ')).indexOf(q) < 0) return false;
+        if (e.bairro && i.bairro !== e.bairro) return false;
+        if (e.construtora && (!i.lancamento || i.lancamento.construtora !== e.construtora)) return false;
+        if (e.fase && i.status !== e.fase) return false;
+        if (e.tipo && i.tipo !== e.tipo) return false;
+        if (e.quartos && (i.quartosMax || i.quartos) < +e.quartos) return false;
+        return true;
+      });
+      if (totalLanc) totalLanc.innerHTML = '<strong>' + lista.length + '</strong> ' + (lista.length === 1 ? 'empreendimento encontrado' : 'empreendimentos encontrados');
+      gridLanc.innerHTML = lista.length ? lista.slice(0, mostrando).map(cardImovel).join('')
+        : '<div class="vazio" style="grid-column:1/-1"><h3>Nenhum empreendimento com esses filtros</h3><p>Me conte o que você procura: tenho acesso às tabelas de dezenas de construtoras de Uberlândia e faço a busca para você.</p>' +
+          '<div class="hero__ctas"><a href="#" class="btn btn--ouro js-wpp" data-msg="Olá, Fernando! Procuro um lançamento em Uberlândia e não encontrei no site. Pode me ajudar?">Buscar com o corretor</a></div></div>';
+      if (maisLanc) maisLanc.hidden = lista.length <= mostrando;
+      ativarWpp(gridLanc);
+    };
+    if (fLanc) {
+      var aoMudar = function () {
+        mostrando = POR_VEZ;
+        var p = new URLSearchParams();
+        ['q', 'bairro', 'construtora', 'fase', 'tipo', 'quartos'].forEach(function (c) { if (fLanc[c].value.trim()) p.set(c, fLanc[c].value.trim()); });
+        history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
+        desenharLanc();
+      };
+      fLanc.addEventListener('input', aoMudar);
+      fLanc.addEventListener('submit', function (ev) { ev.preventDefault(); aoMudar(); });
+      fLanc.addEventListener('reset', function () { setTimeout(aoMudar, 0); });
+    }
+    if (maisLanc) maisLanc.addEventListener('click', function () { mostrando += POR_VEZ; desenharLanc(); });
+    desenharLanc();
   }
 
   /* ---------- Campo de envio de fotos: mostra os arquivos escolhidos ---------- */

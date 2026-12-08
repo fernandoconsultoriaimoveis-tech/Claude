@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lançamentos em Uberlândia | Imóveis na planta – Fernando Fernandes</title>
-  <meta name="description" content="Lançamentos imobiliários e imóveis na planta em Uberlândia/MG, com condições facilitadas direto com a construtora. Cadastre-se na lista VIP.">
+  <meta name="description" content="Mais de 130 lançamentos, imóveis em obras e prontos direto da construtora em Uberlândia/MG. Filtre por bairro, construtora e quartos. Também casas, apartamentos de revenda e lotes.">
   <link rel="canonical" href="https://www.fernandofernandesinvestimob.com/lancamentos.html">
   <meta name="theme-color" content="#0B0B0C">
 
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="FF Investimob">
   <meta property="og:title" content="Lançamentos em Uberlândia | Imóveis na planta – Fernando Fernandes">
-  <meta property="og:description" content="Lançamentos imobiliários e imóveis na planta em Uberlândia/MG, com condições facilitadas direto com a construtora. Cadastre-se na lista VIP.">
+  <meta property="og:description" content="Mais de 130 lançamentos, imóveis em obras e prontos direto da construtora em Uberlândia/MG.">
   <meta property="og:url" content="https://www.fernandofernandesinvestimob.com/lancamentos.html">
   <meta property="og:image" content="https://www.fernandofernandesinvestimob.com/assets/img/og-logo.png">
 
@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -103,14 +103,40 @@
 
   <section class="section section--alt" aria-labelledby="lanc-titulo">
     <div class="container">
-      <div class="carrossel-head">
-        <div class="section-head reveal">
-          <span class="eyebrow">Oportunidades</span>
-          <h2 id="lanc-titulo">Lançamentos e imóveis em obras</h2>
-        </div>
-        <a href="imoveis.html?categoria=lancamento" class="link-seta reveal">Filtrar lançamentos <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="section-head reveal">
+        <span class="eyebrow">Oportunidades</span>
+        <h2 id="lanc-titulo">Lançamentos, imóveis em obras e prontos <span class="aco-text">direto da construtora</span></h2>
+        <p>Mais de 130 empreendimentos de mais de 50 construtoras de Uberlândia. Filtre por bairro, construtora, fase da obra e quartos e peça a tabela atualizada, o book e as plantas pelo WhatsApp.</p>
       </div>
+      <form class="lanc-filtros reveal" id="lanc-filtros" role="search" aria-label="Filtrar empreendimentos">
+        <div class="campo lanc-filtros__busca"><label for="l-q">Buscar</label><input id="l-q" name="q" type="search" placeholder="Nome, bairro ou construtora"></div>
+        <div class="campo"><label for="l-bairro">Bairro</label><select id="l-bairro" name="bairro"><option value="">Todos os bairros</option></select></div>
+        <div class="campo"><label for="l-construtora">Construtora</label><select id="l-construtora" name="construtora"><option value="">Todas</option></select></div>
+        <div class="campo"><label for="l-fase">Fase</label><select id="l-fase" name="fase"><option value="">Todas</option><option value="lancamento">Pré-lançamento / lançamento</option><option value="em-obras">Em obras</option><option value="pronto">Pronto para morar</option></select></div>
+        <div class="campo"><label for="l-tipo">Tipo</label><select id="l-tipo" name="tipo"><option value="">Todos</option><option value="apartamento">Apartamentos</option><option value="lote">Lotes</option><option value="sala">Salas comerciais</option></select></div>
+        <div class="campo"><label for="l-quartos">Quartos</label><select id="l-quartos" name="quartos"><option value="">Indiferente</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
+        <button type="reset" class="btn-limpar">Limpar filtros</button>
+      </form>
+      <p class="lista-total" id="lanc-total" aria-live="polite"></p>
       <div class="grid-imoveis" id="grid-lancamentos" style="grid-template-columns:repeat(auto-fill,minmax(290px,1fr))"></div>
+      <div class="lanc-mais"><button type="button" class="btn btn--aco" id="lanc-mais" hidden>Ver mais empreendimentos</button></div>
+      <p class="lanc-aviso">Informações fornecidas pelas construtoras e sujeitas a alteração. Valores, disponibilidade de unidades e prazos de entrega devem ser confirmados no atendimento.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="alem-titulo">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Além dos lançamentos</span>
+        <h2 id="alem-titulo">Também trabalho com <span class="aco-text">todo tipo de imóvel residencial</span></h2>
+        <p>Além dos lançamentos, trabalho com imóveis residenciais em geral, novos e de revenda, e com lotes residenciais e comerciais em toda Uberlândia.</p>
+      </div>
+      <div class="passos alem">
+        <div class="card-txt reveal"><h3>Casas e apartamentos novos</h3><p>Imóveis prontos para morar, com chave na mão, direto da construtora ou de proprietários.</p><a href="imoveis.html?categoria=novo" class="link-seta">Ver imóveis novos <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="card-txt reveal" data-delay="1"><h3>Casas e apartamentos de revenda</h3><p>Imóveis usados com ótima relação custo-benefício, com análise de documentação e apoio no financiamento.</p><a href="imoveis.html?categoria=usado" class="link-seta">Ver imóveis de revenda <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="card-txt reveal" data-delay="2"><h3>Lotes residenciais</h3><p>Terrenos em condomínios fechados, loteamentos e bairros planejados para construir a sua casa.</p><a href="imoveis.html?categoria=lote" class="link-seta">Ver lotes <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="card-txt reveal" data-delay="3"><h3>Lotes comerciais</h3><p>Áreas e terrenos para o seu negócio ou para investimento, nos principais eixos comerciais da cidade.</p><a href="#" class="link-seta js-wpp" data-msg="Olá, Fernando! Tenho interesse em lotes comerciais em Uberlândia.">Consultar lotes comerciais <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
     </div>
   </section>
 
@@ -231,7 +257,7 @@
   <symbol id="i-wpp" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.4zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2z"/></symbol>
 </svg>
 
-<script src="assets/js/imoveis-data.js?v=7" defer></script>
-<script src="assets/js/main.js?v=7" defer></script>
+<script src="assets/js/imoveis-data.js?v=8" defer></script>
+<script src="assets/js/main.js?v=8" defer></script>
 </body>
 </html>

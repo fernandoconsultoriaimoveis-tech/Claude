@@ -769,3 +769,17 @@ h1, h2, h3, h4 { font-family: var(--f-titulo); font-weight: 600; line-height: 1.
 .botoes-linha { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 @media (max-width: 560px) { .botoes-linha .btn { width: 100%; justify-content: center; } }
 .form__erro { margin-top: 12px; padding: 12px 14px; border-radius: 8px; background: rgba(217, 83, 79, .12); border: 1px solid rgba(217, 83, 79, .45); color: #ffc9c7; font-size: .92rem; }
+
+/* ---------- Página Lançamentos: filtros e lista ---------- */
+.lanc-filtros { display: grid; gap: 14px; grid-template-columns: 1fr; align-items: end; margin-bottom: 18px; }
+.lanc-filtros .btn-limpar { justify-self: start; padding: 10px 0; }
+@media (min-width: 640px) { .lanc-filtros { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) {
+  .lanc-filtros { grid-template-columns: 1.6fr repeat(5, 1fr) auto; }
+}
+.lanc-total, #lanc-total { color: var(--cinza); font-size: .9rem; margin: 0 0 18px; }
+#lanc-total strong { color: #fff; }
+.lanc-mais { text-align: center; margin-top: 30px; }
+.lanc-aviso { color: var(--cinza); font-size: .76rem; text-align: center; max-width: 720px; margin: 24px auto 0; }
+.alem .card-txt { display: flex; flex-direction: column; }
+.alem .card-txt p { flex: 1; }

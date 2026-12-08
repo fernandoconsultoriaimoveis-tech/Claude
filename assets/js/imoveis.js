@@ -87,7 +87,7 @@
     var q = normalizar(e.q);
     return FF.imoveis.filter(function (i) {
       if (i.situacao === 'vendido') return false;
-      if (q && normalizar([i.ref, i.titulo, i.bairro, i.condominioNome, R.tipos[i.tipo]].join(' ')).indexOf(q) < 0) return false;
+      if (q && normalizar([i.ref, i.titulo, i.bairro, i.condominioNome, R.tipos[i.tipo], i.lancamento && i.lancamento.construtora].join(' ')).indexOf(q) < 0) return false;
       if (e.categoria && i.categorias.indexOf(e.categoria) < 0) return false;
       if (e.tipo && i.tipo !== e.tipo) return false;
       if (e.bairro && i.bairro !== e.bairro) return false;
@@ -95,8 +95,8 @@
       if (e.finalidade && i.finalidade.indexOf(e.finalidade) < 0) return false;
       if (e.pmin && i.preco && i.preco < +e.pmin) return false; // preço 0 = sob consulta: não some da busca
       if (e.pmax && i.preco && i.preco > +e.pmax) return false;
-      if (e.amin && i.area < +e.amin) return false;
-      if (e.quartos && i.quartos < +e.quartos) return false;
+      if (e.amin && (i.areaMax || i.area) < +e.amin) return false;
+      if (e.quartos && (i.quartosMax || i.quartos) < +e.quartos) return false;
       if (e.suites && i.suites < +e.suites) return false;
       if (e.vagas && i.vagas < +e.vagas) return false;
       return true;
