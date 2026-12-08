@@ -93,8 +93,8 @@
       if (e.bairro && i.bairro !== e.bairro) return false;
       if (e.status && i.status !== e.status) return false;
       if (e.finalidade && i.finalidade.indexOf(e.finalidade) < 0) return false;
-      if (e.pmin && i.preco < +e.pmin) return false;
-      if (e.pmax && i.preco > +e.pmax) return false;
+      if (e.pmin && i.preco && i.preco < +e.pmin) return false; // preço 0 = sob consulta: não some da busca
+      if (e.pmax && i.preco && i.preco > +e.pmax) return false;
       if (e.amin && i.area < +e.amin) return false;
       if (e.quartos && i.quartos < +e.quartos) return false;
       if (e.suites && i.suites < +e.suites) return false;
@@ -147,8 +147,11 @@
 
     if (!lista.length) {
       grid.innerHTML = '<div class="vazio" style="grid-column:1/-1">' +
-        '<h3>Nenhum imóvel com esses filtros</h3>' +
-        '<p>Muitas oportunidades não chegam a ser anunciadas. Me conte o que você procura e eu faço a busca para você.</p>' +
+        (estado.categoria === 'usado' || estado.categoria === 'novo'
+          ? '<h3>Imóveis ' + (estado.categoria === 'usado' ? 'de revenda' : 'prontos para morar') + ' sob consulta</h3>' +
+            '<p>Além dos lançamentos, também trabalho com a venda de imóveis novos e de revenda em toda Uberlândia. Muitas dessas oportunidades não são anunciadas: me conte o que você procura e eu faço a busca para você. Quer vender o seu imóvel? <a href="anuncie.html">Anuncie comigo</a>.</p>'
+          : '<h3>Nenhum imóvel com esses filtros</h3>' +
+            '<p>Muitas oportunidades não chegam a ser anunciadas. Me conte o que você procura e eu faço a busca para você.</p>') +
         '<div class="hero__ctas"><a href="#" class="btn btn--ouro js-wpp" data-msg="Olá, Fernando! Não encontrei no site o imóvel que procuro. Pode me ajudar?">Buscar com o corretor</a>' +
         '<button type="button" class="btn btn--contorno js-limpar">Limpar filtros</button></div></div>';
       FF.ativarWpp(grid);

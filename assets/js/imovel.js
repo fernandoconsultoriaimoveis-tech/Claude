@@ -40,7 +40,7 @@
 
   /* ---------- SEO: título, descrição e dados estruturados ---------- */
   document.title = im.titulo + ' – ' + im.bairro + ', ' + im.cidade + ' | Ref. ' + im.ref;
-  var resumo = (R.tipos[im.tipo] + ' à venda no ' + im.bairro + ', ' + im.cidade + '. ' + (im.quartos ? im.quartos + ' quartos, ' : '') + (im.area ? im.area + ' m². ' : '') + FF.brl.format(im.preco) + '. Ref. ' + im.ref + '.');
+  var resumo = (R.tipos[im.tipo] + ' à venda no ' + im.bairro + ', ' + im.cidade + '. ' + (im.quartos ? im.quartos + ' quartos, ' : '') + (im.area ? im.area + ' m². ' : '') + FF.precoTxt(im) + '. Ref. ' + im.ref + '.');
   var md = document.querySelector('meta[name="description"]');
   if (md) md.setAttribute('content', resumo);
   var ld = document.createElement('script');
@@ -49,7 +49,7 @@
     '@context': 'https://schema.org', '@type': im.tipo === 'lote' ? 'Place' : 'Residence',
     name: im.titulo, description: resumo, image: im.fotos, url: url,
     address: { '@type': 'PostalAddress', addressLocality: im.cidade, addressRegion: 'MG', addressCountry: 'BR', streetAddress: im.bairro },
-    offers: { '@type': 'Offer', price: im.preco, priceCurrency: 'BRL', availability: im.situacao ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock', seller: { '@type': 'RealEstateAgent', name: 'Fernando Fernandes – FF Investimob' } }
+    offers: { '@type': 'Offer', price: im.preco || undefined, priceCurrency: 'BRL', availability: im.situacao ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock', seller: { '@type': 'RealEstateAgent', name: 'Fernando Fernandes – FF Investimob' } }
   }, {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Início', item: new URL('index.html', url).href },
@@ -70,8 +70,7 @@
   if (im.suites) specs.push([I.cama, im.suites, im.suites > 1 ? 'Suítes' : 'Suíte']);
   if (im.banheiros) specs.push([I.banho, im.banheiros, 'Banheiros']);
   if (im.vagas) specs.push([I.carro, im.vagas, im.vagas > 1 ? 'Vagas' : 'Vaga']);
-  if (im.andar) specs.push([I.area, im.andar + 'º', 'Andar']);
-  if (im.area) specs.push([I.area, im.area + ' m²', im.tipo === 'lote' ? 'Área do lote' : 'Área privativa']);
+  if (im.area) specs.push([I.area, im.area + ' m²', (lanc ? 'A partir de · ' : '') + (im.tipo === 'lote' ? 'Área do lote' : 'Área privativa')]);
   if (im.areaTerreno) specs.push([I.area, im.areaTerreno + ' m²', 'Terreno']);
 
   var fotos = im.fotos;
@@ -106,8 +105,8 @@
   var simulador = '<div class="bloco" id="simulador"><h2>Simule seu financiamento</h2>' +
     '<div class="simulador">' +
       '<form class="simulador__campos" id="form-sim" novalidate>' +
-        '<div class="campo"><label for="s-valor">Valor do imóvel (R$)</label><input id="s-valor" type="number" min="0" step="1000" value="' + im.preco + '"></div>' +
-        '<div class="campo"><label for="s-entrada">Entrada (R$)</label><input id="s-entrada" type="number" min="0" step="1000" value="' + Math.round(im.preco * 0.2) + '"></div>' +
+        '<div class="campo"><label for="s-valor">Valor do imóvel (R$)</label><input id="s-valor" type="number" min="0" step="1000" value="' + (im.preco || 600000) + '"></div>' +
+        '<div class="campo"><label for="s-entrada">Entrada (R$)</label><input id="s-entrada" type="number" min="0" step="1000" value="' + Math.round((im.preco || 600000) * 0.2) + '"></div>' +
         '<div class="campo"><label for="s-prazo">Prazo</label><select id="s-prazo">' +
           [10, 15, 20, 25, 30, 35].map(function (a) { return '<option value="' + a + '"' + (a === 30 ? ' selected' : '') + '>' + a + ' anos (' + a * 12 + ' meses)</option>'; }).join('') +
         '</select></div>' +
@@ -124,7 +123,7 @@
     '</div></div>';
 
   var compartilhar = '<div class="compartilhar"><span>Compartilhar</span>' +
-    '<a href="https://wa.me/?text=' + encodeURIComponent(im.titulo + ' – ' + FF.brl.format(im.preco) + ' ' + url) + '" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp">' + I.wpp + '</a>' +
+    '<a href="https://wa.me/?text=' + encodeURIComponent(im.titulo + ' – ' + FF.precoTxt(im) + ' ' + url) + '" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp">' + I.wpp + '</a>' +
     '<a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url) + '" target="_blank" rel="noopener" aria-label="Compartilhar no Facebook">' + SVG.fb + '</a>' +
     '<button type="button" id="copiar-link" aria-label="Copiar link">' + SVG.link + '</button>' +
     '</div>';
@@ -167,14 +166,14 @@
           (im.situacao ? '<span class="selo selo--situacao" style="position:static">' + (im.situacao === 'vendido' ? 'Vendido' : 'Reservado') + '</span>' : '') + '</div>' +
         '<h1>' + esc(im.titulo) + '</h1>' +
         '<span class="imovel__local">' + I.pin + esc(im.bairro) + ' · ' + esc(im.cidade) + '/MG' + (im.condominioNome ? ' · ' + esc(im.condominioNome) : '') + ' · Ref. ' + esc(im.ref) + '</span>' +
-      '</div><div class="preco-topo"><small>' + (lanc ? 'A partir de' : 'Valor de venda') + '</small><strong class="aco-text">' + FF.brl.format(im.preco) + '</strong></div></div>' +
+      '</div><div class="preco-topo"><small>' + (!im.preco ? 'Valores' : lanc ? 'A partir de' : 'Valor de venda') + '</small><strong class="aco-text">' + FF.precoTxt(im) + '</strong></div></div>' +
     '</div></section>' +
     '<div class="container">' + galeria + '</div>' +
     '<div class="container detalhe"><div>' +
       '<div class="specs-box">' + specs.map(function (s) { return '<div>' + s[0] + '<p style="margin:0"><strong>' + s[1] + '</strong><span>' + s[2] + '</span></p></div>'; }).join('') + '</div>' +
       '<div class="bloco descricao"><h2>Sobre o imóvel</h2>' + im.descricao.split(/\n\n+/).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
       '<div class="bloco"><h2>Valores e informações</h2><dl class="valores" style="margin:0">' +
-        '<div><dt>' + (lanc ? 'Valor a partir de' : 'Valor de venda') + '</dt><dd>' + FF.brl.format(im.preco) + '</dd></div>' +
+        '<div><dt>' + (!im.preco ? 'Valores' : lanc ? 'Valor a partir de' : 'Valor de venda') + '</dt><dd>' + FF.precoTxt(im) + '</dd></div>' +
         '<div><dt>Condomínio (mensal)</dt><dd>' + valor(im.condominio) + '</dd></div>' +
         '<div><dt>IPTU (mensal)</dt><dd>' + valor(im.iptu) + '</dd></div>' +
         '<div><dt>Tipo</dt><dd>' + esc(R.tipos[im.tipo]) + '</dd></div>' +

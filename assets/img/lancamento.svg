@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16161a"/><stop offset="1" stop-color="#0B0B0C"/></linearGradient>
+  <linearGradient id="a" x1="0" x2="1"><stop offset="0" stop-color="#8a8f98"/><stop offset=".5" stop-color="#e6e8eb"/><stop offset="1" stop-color="#8a8f98"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <g fill="none" stroke="url(#a)" stroke-width="3" opacity=".9">
+    <path d="M420 560V300l90-40v300M510 560V230l110-50v380M620 560V260l100 40v260M720 560V340l70 25v195"/>
+    <path d="M380 560h440"/>
+  </g>
+  <text x="600" y="630" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="30" letter-spacing="8" fill="#e6e8eb">LANÇAMENTO EM UBERLÂNDIA</text>
+  <text x="600" y="675" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="22" fill="#8a8f98">Imagens oficiais sob consulta · FF Investimob</text>
+</svg>

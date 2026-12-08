@@ -27,6 +27,8 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  function precoTxt(i) { return i.preco ? brl.format(i.preco) : 'Sob consulta'; }
+  function rotuloPreco(i) { return !i.preco ? 'Valores' : (i.status === 'lancamento' || i.status === 'em-obras' ? 'A partir de' : 'Valor'); }
   function wppLink(msg) { return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg); }
   function urlImovel(i) { return i.url || ('imovel.html?ref=' + encodeURIComponent(i.ref)); }
   function seloPrincipal(i) {
@@ -40,10 +42,8 @@
     var url = urlImovel(i);
     var specs = i.quartos
       ? '<span>' + ICON.cama + i.quartos + ' qts' + (i.suites ? ' · ' + i.suites + ' st' : '') + '</span>' +
-        '<span>' + ICON.carro + i.vagas + ' vagas</span>'
-      : i.tipo !== 'lote'
-        ? (i.andar ? '<span>' + ICON.pin + i.andar + 'º andar</span>' : '') + (i.vagas ? '<span>' + ICON.carro + i.vagas + ' vagas</span>' : '')
-        : '<span>' + ICON.pin + (i.condominioNome ? 'Condomínio fechado' : 'Terreno') + '</span>';
+        (i.vagas ? '<span>' + ICON.carro + i.vagas + (i.vagas > 1 ? ' vagas' : ' vaga') + '</span>' : '')
+      : '<span>' + ICON.pin + (i.tipo === 'lote' ? (i.condominioNome ? 'Lotes em condomínio' : 'Terreno') : 'Plantas variadas') + '</span>';
     var situacao = i.situacao ? '<span class="selo selo--situacao">' + (i.situacao === 'vendido' ? 'Vendido' : 'Reservado') + '</span>' : '';
     return '<article class="imovel">' +
       '<a href="' + url + '" class="imovel__foto">' +
@@ -56,7 +56,7 @@
         '<h3><a href="' + url + '">' + esc(i.titulo) + '</a></h3>' +
         '<div class="imovel__specs">' + specs + (i.area ? '<span>' + ICON.area + i.area + ' m²</span>' : '') + '</div>' +
         '<div class="imovel__rodape">' +
-          '<div class="imovel__preco"><small>' + (i.status === 'lancamento' || i.status === 'em-obras' ? 'A partir de' : 'Valor') + '</small>' + brl.format(i.preco) + '</div>' +
+          '<div class="imovel__preco"><small>' + rotuloPreco(i) + '</small>' + precoTxt(i) + '</div>' +
           '<a href="' + url + '" class="link-seta">Detalhes →</a>' +
         '</div>' +
         '<span class="imovel__ref">Ref. ' + esc(i.ref) + '</span>' +
@@ -143,7 +143,7 @@
   }
 
   window.FF = {
-    imoveis: IMOVEIS, rotulos: R, ICON: ICON, brl: brl, brl2: brl2, esc: esc,
+    imoveis: IMOVEIS, rotulos: R, precoTxt: precoTxt, ICON: ICON, brl: brl, brl2: brl2, esc: esc,
     wppLink: wppLink, urlImovel: urlImovel, seloPrincipal: seloPrincipal,
     cardImovel: cardImovel, track: track, ativarWpp: ativarWpp, ativarForm: ativarForm, mascaraTel: mascaraTel
   };
