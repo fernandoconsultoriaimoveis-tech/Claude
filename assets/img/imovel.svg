@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16161a"/><stop offset="1" stop-color="#0B0B0C"/></linearGradient>
+  <linearGradient id="a" x1="0" x2="1"><stop offset="0" stop-color="#8a8f98"/><stop offset=".5" stop-color="#e6e8eb"/><stop offset="1" stop-color="#8a8f98"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <g fill="none" stroke="url(#a)" stroke-width="3" opacity=".9">
+    <path d="M470 560V250h260v310M470 250l130-60 130 60"/>
+    <path d="M510 300h50v40h-50zM640 300h50v40h-50zM510 380h50v40h-50zM640 380h50v40h-50zM575 560v-80h50v80"/>
+    <path d="M400 560h400"/>
+  </g>
+  <text x="600" y="630" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="30" letter-spacing="8" fill="#e6e8eb">FOTOS SOB CONSULTA</text>
+  <text x="600" y="675" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="22" fill="#8a8f98">Solicite pelo WhatsApp · FF Investimob</text>
+</svg>
